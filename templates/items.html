@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Modify
+{% endblock %}
+
+{% block body %}
+    <form action="/items" method="post">
+        <input type="text" name="item" autofocus autocomplete="on" placeholder="Item">
+        <select name="what">
+            <option selected disabled>Action</option>
+            <option value="insert">Insert</option>
+            <option value="withdraw">Withdraw</option>
+        </select>
+        <button type="submit">Do</button>
+    </form>
+{% endblock %}
