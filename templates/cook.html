@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Create recipe
+{% endblock %}
+
+{% block body %}
+    {% if recipes %}
+        {% for recipe in recipes %}
+            <h3>{{ recipe["title"] }}</h3>
+            <a href="/recipe/{{ recipe['id'] }}">Scelgo questa!</a>
+        {% endfor%}
+    {% else %}
+        <form acion="/cook" method="post">
+            <button type="submit">Genera ricetta</button>
+        </form>
+    {% endif %}
+{% endblock %}

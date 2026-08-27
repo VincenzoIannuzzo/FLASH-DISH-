@@ -34,14 +34,14 @@ def login():
         username = request.form.get("username")
         password = request.form.get("password")
         if not username or not password:
-            return "USERNAME O PASSWORD MANCANTI"
+            return render_template("error.html", message="Missing username or password")
         
         user = db.execute("SELECT * FROM users WHERE username = ?", [username]).fetchone()
 
         if not user:
-            return "INSERIRE USERNAME"
+            return render_template("error.html", message="Missing username")
         elif not check_password_hash(user[2], password):
-            return "PASSWORD ERRATA"
+            return render_template("error.html", message="Wrong password")
 
         session["user_id"] = user[0]
         return redirect('/')
@@ -58,13 +58,13 @@ def register():
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
         if not username or not password or not confirmation:
-            return "USERNAME O PASSWORD MANCANTI"
+            return render_template("error.html", message="Missing username or password")
 
         check = db.execute("SELECT * FROM users WHERE username = ?", [username]).fetchall()
         if len(check) != 0:
-            return "USERNAME NON UTILIZZABILE"
+            return render_template("error.html", message="Invalid username")
         elif password != confirmation:
-            return "ERRORE PASSWORD E CONFERMA DEVONO COMBACIARE" 
+            return render_template("error.html", message="Password and confirmation must be the same") 
         else:
             db.execute("INSERT INTO users (username, hash) VALUES (?,?)", 
             [username, generate_password_hash(password)])
@@ -90,20 +90,70 @@ def modify():
         if item:
             item = item.lower().strip()
         else:
-            return "INSERIRE UN INGREDIENTE"
+            return render_template("error.html", message="Select an ingredient")
         
         check = db.execute("SELECT item FROM items WHERE user_id = ? AND item = ?", [session["user_id"], item]).fetchall()
         if action == "insert": 
             if len(check) != 0:
-                return "ERRORE: INGREDIENTE GIà PRESENTE"
+                return render_template("error.html", message="Ingredient already in pantry")
             db.execute("INSERT INTO items (user_id, item) VALUES (?,?)", 
             [session["user_id"], item])
             connection.commit()
         else:
             if len(check) == 0:
-                return "ERRORE: INGREDIENTE NON PRESENTE"
+                return render_template("error.html", message="Ingredient not in pantry")
             db.execute("DELETE FROM items WHERE user_id = ? AND item = ?", [session["user_id"], item])
             connection.commit()
 
         return redirect('/items')
+
+
+@app.route('/logout')
+@require_login
+def logout():
+    session.clear()
+    return redirect('/')
+
+
+@app.route('/cook', methods=["GET", "POST"])
+@require_login
+def find_recipe():
+    if request.method == "GET":
+        return render_template("cook.html")
+
+    else:
+        items_tuple = db.execute("SELECT item FROM items WHERE user_id = ?", [session["user_id"]]).fetchall()
+        if len(items_tuple) == 0:
+            return render_template("error.html", message="Pantry is empty!")
         
+        items_list = [i[0] for i in items_tuple]
+        items = ",".join(items_list)
+
+        url = "https://api.spoonacular.com/recipes/findByIngredients"
+
+        parameters = {
+            "apiKey": "6eeae7e4d5334b1eabbafb3506a7db28",
+            "ingredients": items,
+            "number": 5,
+            "ignorePantry": True
+        }
+
+        answer = requests.get(url, params=parameters)
+        recipes = answer.json()
+
+        return render_template('cook.html', recipes=recipes)
+
+
+@app.route('/recipe/<recipe_id>')
+@require_login
+def recipe_detail(recipe_id):
+    url = f"https://api.spoonacular.com/recipes/{recipe_id}/information"
+
+    parameters = {
+        "apiKey": "6eeae7e4d5334b1eabbafb3506a7db28"
+    }
+
+    answer = requests.get(url, params=parameters)
+    details = answer.json()
+
+    return render_template("recipe.html", details=details)
