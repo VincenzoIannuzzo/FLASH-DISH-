@@ -75,7 +75,8 @@ def register():
 @app.route('/')
 @require_login 
 def index():
-    items = db.execute("SELECT item FROM items WHERE user_id = ?", [session["user_id"]]).fetchall()
+    items_tuples = db.execute("SELECT item FROM items WHERE user_id = ?", [session["user_id"]]).fetchall()
+    items = [i[0] for i in items_tuples]
     return render_template("index.html", items=items)
 
 
