@@ -10,21 +10,22 @@
             <div class="col-md-8 col-lg-6">
                 <h1 class="text-success fw-bold">Flash Dish</h1>
                 <h2 class="text-muted mb-4">Got ingredients? Get dishes!</h2>
-
-                <table class="table">
-                    <thead class="table-light">
-                        <tr>
-                            <td>My pantry</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in items %}
+                <div class=glass style="max-height: 370px; overflow-y: auto;">
+                    <table class="table" style="--bs-table-bg: transparent; --bs-table-accent-bg:transparent;">
+                        <thead class="bg-transparent">
                             <tr>
-                                <td>{{ item }}</td>
+                                <th class="border-success text-success">My pantry</th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td class="border-success">{{ item }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </div>
