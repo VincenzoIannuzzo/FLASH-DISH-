@@ -5,24 +5,27 @@
 {% endblock %}
 
 {% block body %}
-    <div>
-        <h1>Flash Dish</h1>
-        <h2>Got ingredients? Get dishes</h2>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <h1 class="text-success fw-bold">Flash Dish</h1>
+                <h2 class="text-muted mb-4">Got ingredients? Get dishes!</h2>
+
+                <table class="table">
+                    <thead class="table-light">
+                        <tr>
+                            <td>My pantry</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            <tr>
+                                <td>{{ item }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-    <table class=table>
-        <thead>
-            <tr>
-                <th>Ingredients</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in items %}
-                <tr>
-                    <td>{{ item }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <a href="/items">Items</a>
-    <a href="/cook">Recipes</a>
 {% endblock %}

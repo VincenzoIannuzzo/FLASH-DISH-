@@ -6,11 +6,38 @@
         <meta charset="utf-8">
         <link href="{{url_for('static', filename='flash.css')}}" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-        <a href="/"><img src="{{ url_for('static', filename='logo.png') }}" width="300" height="300" alt="Flash Dish Logo"></a>
         <title>🍽️ Flash Dish:{% block title %}{% endblock %}</title>
     </head>
-    <body>
-        {% block body %}{% endblock %}
-         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <body class="bg-light">
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm" style="font-weight: bold; ">
+            <div class="container-fluid">
+                <a href="/"><img src="{{ url_for('static', filename='logo.png') }}" width="80" height="80" alt="Flash Dish Logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="menu">
+                    {% if session.get("user_id") %}
+                        <ul class="navbar-nav me-auto ms-3">
+                            <li class="nav-item"><a class="nav-link" href="/">Homepage</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/cook">Get recipe</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/items">Add items</a></li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="navbar-item">
+                                <class="nav-item"><a class="nav-link" href="/logout">Logout</a></class>
+                            </li>
+                        </ul>
+                    {% else %}
+                        <ul class="navbar-nav me-auto ms-3">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/register">Register</a>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        <div class="container mt-5">
+            {% block body %}{% endblock %}
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </body>
 </html>
