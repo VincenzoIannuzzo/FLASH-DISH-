@@ -1,23 +1,16 @@
 body{
     font-family: "Nunito Sans", sans-serif; 
-    background-color: #b4b4b4;
+    background-color: #f0f0f0;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.08'%3E%3Ctext y='50%25' x='50%25' dominant-baseline='middle' text-anchor='middle' font-size='50' transform='rotate(-20 50 50)'%3E🥗%3C/text%3E%3C/svg%3E");
     background-size: 80px 80px ;
     background-repeat: repeat;
 }
 
 .glass {
-    background: rgba(180, 180, 180, 0.6);
+    background: rgba(210, 210, 210, 0.6);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(100,100,100, 0.6); 
     border-radius: 16px; 
     box-shadow: 0 4px 30px rgba(0,0,0,0.15)
 }
 
-.glass-for-nav{
-    background: rgba(170, 170, 170, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(100,100,100, 0.6); 
-    border-radius: 16px; 
-    box-shadow: 0 4px 30px rgba(0,0,0,0.15)
-}

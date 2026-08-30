@@ -11,8 +11,19 @@
             <a href="/recipe/{{ recipe['id'] }}">Scelgo questa!</a>
         {% endfor%}
     {% else %}
-        <form acion="/cook" method="post">
-            <button type="submit">Genera ricetta</button>
-        </form>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <div class="glass p-5" style="border: 0.5px solid rgba(100,100,100, 0.6);">
+                        <h1 class="text-success fw-bold" style="font-size: 300;">What are we eating today?</h1>
+                        <h2 class="text-muted" mb-5>Click here to find your recipe!</h2>
+                        <form action="/cook" method="post">
+                            <button type="submit" class="btn btn-lg btn-success rounded-pill shadow-sm px-5 py-3 mt-2 mb-4" style="font-size:x-large; font-weight: bold;">Generate recipe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>        
+        
     {% endif %}
 {% endblock %}
