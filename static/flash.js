@@ -11,3 +11,4 @@ function validator(event){
         select.classList.remove("is-invalid"); 
     }
 }
+

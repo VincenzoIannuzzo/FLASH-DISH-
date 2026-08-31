@@ -70,6 +70,8 @@ def register():
             [username, generate_password_hash(password)])
             connection.commit()
         
+        rows = db.execute("SELECT id FROM users WHERE username = ?", [username]).fetchone()
+        session["user_id"] = rows[0]
         return redirect('/')
 
 @app.route('/')
@@ -133,7 +135,7 @@ def find_recipe():
         url = "https://api.spoonacular.com/recipes/findByIngredients"
 
         parameters = {
-            "apiKey": "6eeae7e4d5334b1eabbafb3506a7db28",
+            "apiKey": "51e09e981bf645199978fda519a65239",
             "ingredients": items,
             "number": 5,
             "ignorePantry": True
@@ -175,7 +177,7 @@ def recipe_detail(recipe_id):
     url = f"https://api.spoonacular.com/recipes/{recipe_id}/information"
 
     parameters = {
-        "apiKey": "6eeae7e4d5334b1eabbafb3506a7db28"
+        "apiKey": "51e09e981bf645199978fda519a65239"
     }
 
     answer = requests.get(url, params=parameters)
