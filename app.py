@@ -4,7 +4,10 @@ from flask_session import Session
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3 
 import requests 
+import os 
+from dotenv import load_dotenv
 
+load_dotenv()
 
 app = Flask(__name__)
 
@@ -135,7 +138,7 @@ def find_recipe():
         url = "https://api.spoonacular.com/recipes/findByIngredients"
 
         parameters = {
-            "apiKey": "51e09e981bf645199978fda519a65239",
+            "apiKey": os.getenv("API_KEY"),
             "ingredients": items,
             "number": 5,
             "ignorePantry": True
@@ -177,7 +180,7 @@ def recipe_detail(recipe_id):
     url = f"https://api.spoonacular.com/recipes/{recipe_id}/information"
 
     parameters = {
-        "apiKey": "51e09e981bf645199978fda519a65239"
+        "apiKey": os.getenv("API_KEY")
     }
 
     answer = requests.get(url, params=parameters)
