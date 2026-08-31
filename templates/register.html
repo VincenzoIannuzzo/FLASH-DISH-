@@ -5,10 +5,19 @@
 {% endblock %}
 
 {% block body %}
-    <form action="/register" method="post">
-        <input type="text" name="username" placeholder="Username" autofocus autocomplete="off">
-        <input type="password" name="password" placeholder="Password" autofocus autocomplete="off">
-        <input type="password" name="confirmation" placeholder="Confirm password" autofocus autocomplete="off">
-        <button type="submit">Register</button>
-    </form>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h1 class="text-success mb-3 fw-bold" style="font-size:300;">Register</h1>
+                <div class="glass p-5" style="border: 0.5px solid rgba(100,100,100, 0.6);">
+                    <form action="/register" method="post">
+                        <input type="text" name="username" placeholder="Username" autofocus autocomplete="off" class="form-control mb-3">
+                        <input type="password" name="password" placeholder="Password" autofocus autocomplete="off" class="form-control mb-3">
+                        <input type="password" name="confirmation" placeholder="Confirm password" autofocus autocomplete="off" class="form-control mb-3">
+                        <button type="submit" class="btn btn-success" style="font-size:larger;">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

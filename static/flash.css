@@ -24,3 +24,7 @@ nav {
     width: 96%; 
     border-radius: 16px; 
 }
+
+select:invalid {
+    color: #7c858d;
+}

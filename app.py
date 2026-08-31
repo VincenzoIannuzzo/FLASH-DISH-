@@ -70,7 +70,7 @@ def register():
             [username, generate_password_hash(password)])
             connection.commit()
         
-        return redirect('/login')
+        return redirect('/')
 
 @app.route('/')
 @require_login 
@@ -161,7 +161,8 @@ def find_recipe():
             recipe = {
                 "title": recipe["title"], 
                 "owned": owned, 
-                "unowned": unowned
+                "unowned": unowned,
+                "id": recipe["id"]
             }
             recipes.append(recipe)
 
