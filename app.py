@@ -140,7 +140,30 @@ def find_recipe():
         }
 
         answer = requests.get(url, params=parameters)
-        recipes = answer.json()
+        recipes_json = answer.json()
+
+        recipes = []
+        for recipe in recipes_json: 
+            owned = []
+            for ingredient in recipe["usedIngredients"]:
+                if ingredient.get("nameClean"):
+                    owned.append(ingredient["nameClean"])
+                else:
+                    owned.append(ingredient["name"])
+
+            unowned = []
+            for ingredient in recipe["missedIngredients"]:
+                if ingredient.get("nameClean"):
+                    unowned.append(ingredient["nameClean"])
+                else:
+                    unowned.append(ingredient["name"])
+
+            recipe = {
+                "title": recipe["title"], 
+                "owned": owned, 
+                "unowned": unowned
+            }
+            recipes.append(recipe)
 
         return render_template('cook.html', recipes=recipes)
 

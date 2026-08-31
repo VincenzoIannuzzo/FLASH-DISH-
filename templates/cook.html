@@ -7,9 +7,28 @@
 {% block body %}
     {% if recipes %}
         {% for recipe in recipes %}
-            <h3>{{ recipe["title"] }}</h3>
-            <a href="/recipe/{{ recipe['id'] }}">Scelgo questa!</a>
-        {% endfor%}
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 text-center">
+                        <div class="glass p-5" style="border: 0.5px solid rgba(100,100,100, 0.6);">
+                            <h3>{{ recipe["title"] }}</h3>
+                            <h6> Owned ingredients: {% for ingredient in recipe["owned"] %}
+                                {{ ingredient }},
+                            {% endfor %}</h6>
+                                
+                                {% if recipe["unowned"] %}
+                                    <h6> Unowned ingredients: {% for ingredient in recipe["unowned"] %}
+                                        {{ ingredient }},
+                                    {% endfor %}</h6>
+                                {% else %}
+                                    <h6>Unowned ingredients: none!</h6>
+                                {% endif %}
+                            <button class="btn btn-lg btn-success rounded-pill shadow-sm px-5 py-3 mt-2 mb-4"><a href="/recipe/{{ recipe['id'] }}" style="text-decoration: none; color:white; font-weight: bold;">This one!</a></button>
+                        </div>
+                    </div>  
+                </div>
+            </div>
+        {% endfor%}    
     {% else %}
         <div class="container mt-5">
             <div class="row justify-content-center">

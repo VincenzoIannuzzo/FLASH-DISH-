@@ -1,6 +1,6 @@
 body{
     font-family: "Nunito Sans", sans-serif; 
-    background-color: #f0f0f0;
+    background-color: #e0e0e0;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.08'%3E%3Ctext y='50%25' x='50%25' dominant-baseline='middle' text-anchor='middle' font-size='50' transform='rotate(-20 50 50)'%3E🥗%3C/text%3E%3C/svg%3E");
     background-size: 80px 80px ;
     background-repeat: repeat;
@@ -11,6 +11,16 @@ body{
     backdrop-filter: blur(10px);
     border: 1px solid rgba(100,100,100, 0.6); 
     border-radius: 16px; 
-    box-shadow: 0 4px 30px rgba(0,0,0,0.15)
+    box-shadow: 0 4px 30px rgba(22, 17, 17, 0.15)
 }
 
+nav {
+    font-size: large; 
+    font-weight: bold; 
+    position: fixed; 
+    top: 15px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 96%; 
+    border-radius: 16px; 
+}
