@@ -5,5 +5,14 @@
 {% endblock %}
 
 {% block body %}
-    <h4>Error: {{message}}</h4>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <div class="glass p-5" style="border: 0.5px solid rgba(100,100,100, 0.6);">
+                    <h4>Error: {{message}}</h4>
+                    <button onclick="history.back()" class="btn btn-success">Go back</button>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

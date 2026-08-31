@@ -10,9 +10,9 @@
             <div class="col-md-8 text-center">
                 <h1 class="text-success mb-3 fw-bold" style="font-size:300;">What's new?</h1>
                 <div class="glass p-5" style="border: 0.5px solid rgba(100,100,100, 0.6);">
-                    <form action="/items" method="post">
+                    <form action="/items" method="post" onsubmit="validator(event)">
                         <input type="text" name="item" autofocus autocomplete="off" placeholder="Item" class="form-control mb-3" style="color:black;">
-                        <select name="what" class="form-select mb-3" required>
+                        <select name="what" class="form-select mb-3" required id="select_items">
                             <option value="" selected disabled>Action</option>
                             <option value="insert">Add into pantry</option>
                             <option value="withdraw">Get from pantry</option>
