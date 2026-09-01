@@ -14,7 +14,6 @@ Flash Dish is a smart web application designed to help users minimize food waste
 1. **Secure Authentication:** Users can register and log in securely. Passwords are hashed before being stored in the database.
 2. **Virtual Pantry:** Users can add or remove ingredients they currently own. The database tracks each user's unique pantry.
 3. **Smart Recipe Finder:** Using the Spoonacular API, the app cross-references the user's pantry with thousands of recipes, returning the best matches (showing both owned and missing ingredients).
-4. **Real-time Filtering:** A client-side JavaScript search bar allows users to instantly filter their saved ingredients without reloading the page.
 
 ## 📂 File Structure
 * `app.py`: The core of the application. It contains all the Flask routes (`/login`, `/register`, `/items`, `/cook`, etc.) and the backend logic.
