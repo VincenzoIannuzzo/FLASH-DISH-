@@ -187,3 +187,4 @@ def recipe_detail(recipe_id):
     details = answer.json()
 
     return render_template("recipe.html", details=details)
+    

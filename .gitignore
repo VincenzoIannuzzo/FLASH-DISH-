@@ -2,3 +2,5 @@ flash.db
 __pycache__/
 venv/
 .env
+flask_session/
+.DS_Store

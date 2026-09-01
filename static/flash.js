@@ -5,7 +5,7 @@ function validator(event){
     var value = selected.value; 
 
     if (value == ""){
-        e.preventDefault(); 
+        event.preventDefault(); 
         select.classList.add("is-invalid"); 
     }else{
         select.classList.remove("is-invalid"); 
